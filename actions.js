@@ -1,3 +1,0 @@
-function actionsCollectStardust() {
-    dataCollectStardust();
-}
