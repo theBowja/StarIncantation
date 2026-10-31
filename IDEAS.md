@@ -21,7 +21,7 @@ While a starcore is set in the starfield, it will gradually decay. Once complete
 
 ## Combat
 
-Depending on the total brightness of the starfield, various star beasts can attack it.
+Depending on the total brightness of the starfield, various star beasts can attack it. Or maybe every 15 minutes the player can click a button to hunt a random star beast.
 
 ## Numbers go up
 
@@ -34,4 +34,10 @@ Idk.
 ## Star Incantation
 
 Idk. I should probably add some magic-related stuff or change the name of this incremental game.
+
+## Galaxy
+
+Different galaxies are different location. Each galaxy may have different gimmicks.
+
+### Peaceful Meadows Galaxy
 
