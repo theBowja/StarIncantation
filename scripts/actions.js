@@ -1,4 +1,4 @@
-import { stardust } from "./variables/stardust.js";
+import { stardust } from "./items/stardust.js";
 import { updateDisplay } from "./display.js";
 
 export function collectStardust() {

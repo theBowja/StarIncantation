@@ -1,7 +1,7 @@
-import { variables } from "./variables/index.js";
+import { items } from "./items/index.js";
 
 export function updateDisplay() {
-    for (const variable of variables) {
-        variable.updateDisplay();
+    for (const item of items) {
+        item.updateDisplay();
     }
 }
