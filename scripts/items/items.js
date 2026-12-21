@@ -1,60 +1,43 @@
-export const items = [];
+export const itemsMap = new Map();
 
 export class Item {
-    constructor(name, data) {
-        this.name = name;
+    constructor(id, data) {
+        this.id = id;
         this.data = data;
-        this.elements = [];
-        this.hasChanged = false;
-    }
-
-    init() {
-
+        this.previousData = data;
+        this.displayElements = [];
+        this.listeners = [];
     }
 
     addElement(element) {
-        if (!this.elements.includes(element)) {
-            this.elements.push(element);
+        if (!this.displayElements.includes(element)) {
+            this.displayElements.push(element);
         }
     }
 
     removeElement(element) {
-        const index = this.elements.indexOf(element);
+        const index = this.displayElements.indexOf(element);
         if (index !== -1) {
-            this.elements.splice(index, 1);
+            this.displayElements.splice(index, 1);
         }
     }
 
-    incrementData(amount) {
-        this.data += amount;
-        this.hasChanged = true;
+    notifyListeners() {
+        for (const listener of this.listeners) {
+            listener(this);
+        }
     }
 
-    setData(amount) {
-        this.data = amount;
-        this.hasChanged = true;
-    }
-
-    updateDisplay() {
-        if (!this.hasChanged) {
-            return;
+    removeListener(listener) {
+        const index = this.listeners.indexOf(listener);
+        if (index !== -1) {
+            this.listeners.splice(index, 1);
         }
-
-        for (const element of this.elements) {
-            element.textContent = `${this.data}`;
-        }
-        this.hasChanged = false;
     }
 }
 
 function registerItem(item) {
-    if (!items.includes(item)) {
-        items.push(item);
-    }
-}
-
-export function findItemById(id) {
-    return items.find(item => item.id === id);
+    itemsMap.set(item.id, item);
 }
 
 registerItem(new Item("stardust", 0));

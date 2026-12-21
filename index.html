@@ -7,10 +7,17 @@
 </head>
 <body>
   <div id="game">
-    <h1>Stardust: <span class="item" data-item="stardust">0</span></h1>
-    <button id="clickButton">Collect Stardust</button>
-    <div id="actions">
-    
+    <div>
+      <h1>Stardust: <span class="item" data-item="stardust">0</span></h1>
+      <button class="action" data-action="collectStardust">Collect Stardust</button>
+    </div>
+    <div class="locked" data-unlock="starcore">
+      <br>
+      <button class="action" data-action="craftStarcore">Craft Starcore</button>
+    </div>
+    <div class="locked" data-unlock="starfield">
+      <h2>Starfield</h2>
+      <div id="starfieldGrid" class="grid"></div>
     </div>
   </div>
   <!-- <label for="file">Upload progress:</label>

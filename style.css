@@ -1,0 +1,20 @@
+.locked {
+    display: none;
+}
+
+.grid {
+    --box-size: 2rem;
+    --grid-gap: 0.5rem;
+    display: grid;
+    gap: var(--grid-gap);
+    align-items: start;
+}
+
+.grid-box {
+    width: var(--box-size);
+    height: var(--box-size);
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid currentColor;
+}
