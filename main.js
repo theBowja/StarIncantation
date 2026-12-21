@@ -1,14 +1,27 @@
 import { collectStardust } from "./scripts/actions.js";
-import { items } from "./scripts/items/index.js";
+import { findItemById } from "./scripts/items/items.js";
 
-function init() {
-    for (const item of items) {
-        item.init();
+
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize item elements
+    const itemElements = document.getElementsByClassName('item');
+    for (const itemElement of itemElements) {
+        const itemId = itemElement.dataset.item;
+        const item = findItemById(itemId);
+        item.addElement(itemElement);
     }
 
-    document
-        .getElementById("clickButton")
-        .addEventListener("click", collectStardust);
+    // Set up onclick event for the collect button
+    const collectButton = document.getElementById('clickButton');
+    collectButton.addEventListener('click', () => {
+        console.log("Collect button clicked");
+        collectStardust();
+    });
+});
+
+function init() {
+
 }
 
 init();
+

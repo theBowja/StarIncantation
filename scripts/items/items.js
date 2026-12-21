@@ -1,15 +1,15 @@
+export const items = [];
+
 export class Item {
-    constructor(data, name) {
-        this.data = data;
+    constructor(name, data) {
         this.name = name;
+        this.data = data;
         this.elements = [];
         this.hasChanged = false;
     }
 
     init() {
-        for (const element of document.querySelectorAll(`.item-${this.name}`)) {
-            this.addElement(element);
-        }
+
     }
 
     addElement(element) {
@@ -25,8 +25,13 @@ export class Item {
         }
     }
 
-    updateData(amount) {
+    incrementData(amount) {
         this.data += amount;
+        this.hasChanged = true;
+    }
+
+    setData(amount) {
+        this.data = amount;
         this.hasChanged = true;
     }
 
@@ -41,3 +46,17 @@ export class Item {
         this.hasChanged = false;
     }
 }
+
+function registerItem(item) {
+    if (!items.includes(item)) {
+        items.push(item);
+    }
+}
+
+export function findItemById(id) {
+    return items.find(item => item.id === id);
+}
+
+registerItem(new Item("stardust", 0));
+registerItem(new Item("starcore", 0));
+registerItem(new Item("stardebris", 0));

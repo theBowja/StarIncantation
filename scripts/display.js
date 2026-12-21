@@ -1,4 +1,4 @@
-import { items } from "./items/index.js";
+import { items } from "./items/items.js";
 
 export function updateDisplay() {
     for (const item of items) {

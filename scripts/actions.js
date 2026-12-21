@@ -1,7 +1,8 @@
-import { stardust } from "./items/stardust.js";
+import { findItemById } from "./items/items.js";
 import { updateDisplay } from "./display.js";
 
+const stardust = findItemById("stardust");
 export function collectStardust() {
-    stardust.updateData(1);
+    stardust.incrementData(1);
     updateDisplay();
 }
