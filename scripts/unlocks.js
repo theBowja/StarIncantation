@@ -1,33 +1,37 @@
-import { itemsMap } from "./items/items.js";
-import { updateStarFieldSize } from "./display.js";
+import { itemsMap } from "./items.js";
+import { unlockDisplay, addCraftableItem, updateStarFieldSize } from "./display.js";
+import { unlockRecipe } from "./crafting.js";
 
 let unlockStarcore = false;
 
-itemsMap.get("stardust").listeners.push(checkStarcoreUnlock);
-itemsMap.get("starcore").listeners.push(checkStarFieldUnlock);
-
-function checkStarcoreUnlock(stardust) {
+function unlockStardust10(stardust) {
     if (stardust.data >= 10) {
         unlockStarcore = true;
-        stardust.removeListener(checkStarcoreUnlock);
-        unlock("starcore");
+        stardust.listeners.delete(unlockStardust10);
+        unlockDisplay("stardust10");
+
+        unlockRecipe("tinystarcore");
     }
 }
+itemsMap.get("stardust").listeners.add(unlockStardust10);
 
-function checkStarFieldUnlock(starcore) {
-    if (starcore.data >= 1) {
-        starcore.removeListener(checkStarFieldUnlock);
-        unlock("starfield");
+function unlockTinyStarcore1(tinystarcore) {
+    if (tinystarcore.data >= 1) {
+        tinystarcore.listeners.delete(unlockTinyStarcore1);
+        unlockDisplay("tinystarcore1");
+
+        unlockRecipe("starseed");
+        updateStarFieldSize(1, 1);
+    }
+}
+itemsMap.get("tinystarcore").listeners.add(unlockTinyStarcore1);
+
+function unlockStarseed1(starseed) {
+    if (starseed.data >= 1) {
+        starseed.listeners.delete(unlockStarseed1);
+        unlockDisplay("starseed1");
 
         updateStarFieldSize(1, 1);
     }
 }
-
-function unlock(id) {
-    const elements = document.querySelectorAll(`.locked[data-unlock="${id}"]`);
-    if (elements) {
-        elements.forEach(el => {
-            el.classList.remove('locked');
-        });
-    }
-}
+itemsMap.get("starseed").listeners.add(unlockStarseed1);

@@ -1,7 +1,8 @@
 import { executeAction } from "./scripts/actions.js";
-import { itemsMap } from "./scripts/items/items.js";
-import { updateStarFieldSize } from "./scripts/display.js";
+import { itemsMap } from "./scripts/items.js";
+import { initializeItemDisplay, getCraftSelector, updateCraftRecipeDisplay, updateStarFieldSize } from "./scripts/display.js";
 import "./scripts/unlocks.js";
+import { recipes } from "./scripts/crafting.js";
 
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize starfield grid
@@ -16,6 +17,8 @@ document.addEventListener('DOMContentLoaded', () => {
         item.addElement(itemElement);
     }
 
+    initializeItemDisplay(itemsMap);
+
     // Set up global action button click listener
     document.addEventListener('click', (event) => {
         const target = event.target.closest('.action');
@@ -23,5 +26,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const actionName = target.dataset.action;
         executeAction(actionName);
+    });
+
+    getCraftSelector().addEventListener("change", (event) => {
+        const selectedItem = event.target.value;
+        const recipe = recipes[selectedItem];
+        updateCraftRecipeDisplay(selectedItem, recipe);
     });
 });

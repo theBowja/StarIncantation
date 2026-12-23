@@ -1,7 +1,7 @@
-import { itemsMap } from "./items/items.js";
-
-for (const item of itemsMap.values()) {
-    item.listeners.push(updateItemDisplay);
+export function initializeItemDisplay(items) {
+    for (const item of items.values()) {
+        item.listeners.add(updateItemDisplay);
+    }
 }
 
 function updateItemDisplay(item) {
@@ -14,6 +14,43 @@ function updateItemDisplay(item) {
     }
 
     item.previousData = item.data;
+}
+
+export function unlockDisplay(id) {
+    const elements = document.querySelectorAll(`.locked[data-unlock="${id}"]`);
+    if (elements) {
+        elements.forEach(el => {
+            el.classList.remove('locked');
+        });
+    }
+}
+
+export function getCraftSelector() {
+    return document.getElementById("craftSelector");
+}
+
+export function getSelectedCraftItem() {
+    const craftSelector = getCraftSelector();
+    return craftSelector.value;
+}
+
+export function addCraftableItem(itemId) {
+    const craftSelector = getCraftSelector();
+    craftSelector.innerHTML += `<option value="${itemId}">${itemId}</option>`;
+
+    // Automatically trigger a change event if this is the first craftable item added
+    if (craftSelector.options.length === 1) {
+        craftSelector.dispatchEvent(new Event("change"));
+    }
+}
+
+export function updateCraftRecipeDisplay(itemId, recipe) {
+    const recipeDisplay = document.getElementById("craftRecipeDisplay");
+    for (const [ingredient, amount] of Object.entries(recipe.ingredients)) {
+        const ingredientElement = document.createElement("div");
+        ingredientElement.textContent = `- ${ingredient} x${amount}`;
+        recipeDisplay.replaceChildren(ingredientElement);
+    }
 }
 
 export function updateStarFieldSize(columns, rows) {

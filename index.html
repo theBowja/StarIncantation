@@ -11,11 +11,22 @@
       <h1>Stardust: <span class="item" data-item="stardust">0</span></h1>
       <button class="action" data-action="collectStardust">Collect Stardust</button>
     </div>
-    <div class="locked" data-unlock="starcore">
+    <div class="locked fade-in" data-unlock="stardust10">
       <br>
-      <button class="action" data-action="craftStarcore">Craft Starcore</button>
+      <span>Craft: </span>
+      <select id="craftSelector"></select>
+      <button class="action" data-action="craftItem">Craft </button>
+      <br>
+      <span>Requires:</span>
+      <div id="craftRecipeDisplay"></div>
     </div>
-    <div class="locked" data-unlock="starfield">
+
+    <div class="locked fade-in" data-unlock="tinystarcore1">
+      <h2>Inventory</h2>
+      <div id="inventoryList"></div>
+    </div>
+
+    <div class="locked fade-in" data-unlock="starseed1">
       <h2>Starfield</h2>
       <div id="starfieldGrid" class="grid"></div>
     </div>

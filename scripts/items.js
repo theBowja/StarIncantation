@@ -6,7 +6,7 @@ export class Item {
         this.data = data;
         this.previousData = data;
         this.displayElements = [];
-        this.listeners = [];
+        this.listeners = new Set();
     }
 
     addElement(element) {
@@ -27,13 +27,6 @@ export class Item {
             listener(this);
         }
     }
-
-    removeListener(listener) {
-        const index = this.listeners.indexOf(listener);
-        if (index !== -1) {
-            this.listeners.splice(index, 1);
-        }
-    }
 }
 
 function registerItem(item) {
@@ -41,5 +34,5 @@ function registerItem(item) {
 }
 
 registerItem(new Item("stardust", 0));
-registerItem(new Item("starcore", 0));
-registerItem(new Item("stardebris", 0));
+registerItem(new Item("tinystarcore", 0));
+registerItem(new Item("starseed", 0));
